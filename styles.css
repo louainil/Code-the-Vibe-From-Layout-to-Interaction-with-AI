@@ -1,0 +1,79 @@
+:root{
+  --bg: #ffffff;
+  --panel: #f7f7fb;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #7c3aed;
+  --card-shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --glass: rgba(255,255,255,0.6);
+}
+
+/* Dark theme variables when html.dark is set */
+html.dark{
+  --bg: #0b1220;
+  --panel: #071223;
+  --text: #e6eef8;
+  --muted: #9aa6bb;
+  --accent: #7dd3fc;
+  --card-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  --glass: rgba(255,255,255,0.02);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,var(--bg),var(--panel));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition:background .35s ease,color .25s ease;
+}
+
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.site-header{padding:1rem 0}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;letter-spacing:-0.02em;margin:0}
+
+.theme-toggle{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:.5rem .75rem;border-radius:10px;cursor:pointer;transition:all .2s ease}
+html.dark .theme-toggle{border-color:rgba(255,255,255,0.06)}
+
+.main-content{padding-bottom:4rem}
+.intro h2{margin:.5rem 0 0}
+.intro p{color:var(--muted);margin-top:.25rem}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:1.25rem}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.6),var(--panel));border-radius:14px;padding:0;overflow:hidden;box-shadow:var(--card-shadow);transform:translateY(8px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .25s ease}
+html.dark .card{background:linear-gradient(180deg,var(--panel),rgba(255,255,255,0.02))}
+
+.card.revealed{opacity:1;transform:none}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 18px 50px rgba(2,6,23,0.18)}
+
+.card-media{padding:1rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.02));display:flex;align-items:center;justify-content:center}
+.media-svg{width:100%;height:auto;max-height:160px;border-radius:8px}
+
+.card-body{padding:1rem 1.25rem 1.5rem}
+.card-title{margin:0;font-size:1.05rem}
+.card-price{color:var(--accent);font-weight:700;margin:.4rem 0}
+.card-desc{color:var(--muted);font-size:.95rem;margin:0 0 .75rem}
+.card-cta{display:flex;justify-content:flex-end}
+
+.btn{background:var(--accent);color:var(--panel);border:none;padding:.55rem .9rem;border-radius:10px;cursor:pointer;font-weight:600;transition:transform .18s ease,opacity .18s ease}
+.btn:hover{transform:translateY(-3px);opacity:.95}
+
+.site-footer{padding:2rem 0 3rem;color:var(--muted)}
+
+/* entry fade animation */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card.revealed{animation:fadeUp .6s cubic-bezier(.2,.9,.2,1) both}
+
+/* stagger helpers: set delay via inline style or nth-child fallback */
+.gallery .card:nth-child(1).revealed{animation-delay:.06s}
+.gallery .card:nth-child(2).revealed{animation-delay:.14s}
+.gallery .card:nth-child(3).revealed{animation-delay:.22s}
+
+/* responsive tweaks */
+@media (max-width:520px){
+  .card{border-radius:12px}
+  .card-body{padding:0.9rem}
+}

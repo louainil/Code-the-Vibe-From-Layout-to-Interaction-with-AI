@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product Gallery — Light / Dark Toggle</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">The Vibe</h1>
+      <button id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle theme">
+        <span id="theme-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="intro">
+      <h2>Featured Products</h2>
+      <p>Hand-picked items with smooth hover effects and a theme toggle (light / dark).</p>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <article class="card" data-index="0">
+        <div class="card-media">
+          <svg viewBox="0 0 200 140" class="media-svg" role="img" aria-label="Product 1 image">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff9a9e" />
+                <stop offset="100%" stop-color="#fad0c4" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="140" rx="12" fill="url(#g1)" />
+            <circle cx="60" cy="60" r="24" fill="#fff" opacity="0.9" />
+            <circle cx="140" cy="60" r="24" fill="#fff" opacity="0.8" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Aurora Headphones</h3>
+          <p class="card-price">$129</p>
+          <p class="card-desc">Immersive sound, long battery life, and comfortable fit for daily listening.</p>
+          <div class="card-cta">
+            <button class="btn">Buy now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="1">
+        <div class="card-media">
+          <svg viewBox="0 0 200 140" class="media-svg" role="img" aria-label="Product 2 image">
+            <defs>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a1c4fd" />
+                <stop offset="100%" stop-color="#c2e9fb" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="140" rx="12" fill="url(#g2)" />
+            <rect x="30" y="30" width="50" height="50" rx="8" fill="#fff" opacity="0.9" />
+            <rect x="120" y="30" width="40" height="60" rx="6" fill="#fff" opacity="0.85" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Nova Speaker</h3>
+          <p class="card-price">$89</p>
+          <p class="card-desc">Compact, deep bass, and wireless streaming — perfect for any room.</p>
+          <div class="card-cta">
+            <button class="btn">Buy now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-index="2">
+        <div class="card-media">
+          <svg viewBox="0 0 200 140" class="media-svg" role="img" aria-label="Product 3 image">
+            <defs>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbc2eb" />
+                <stop offset="100%" stop-color="#a6c1ee" />
+              </linearGradient>
+            </defs>
+            <rect width="200" height="140" rx="12" fill="url(#g3)" />
+            <ellipse cx="100" cy="75" rx="50" ry="30" fill="#fff" opacity="0.85" />
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Lumen Lamp</h3>
+          <p class="card-price">$59</p>
+          <p class="card-desc">Warm dimmable desk lamp with minimalist design and touch controls.</p>
+          <div class="card-cta">
+            <button class="btn">Buy now</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> The Vibe — Product Gallery</small>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
